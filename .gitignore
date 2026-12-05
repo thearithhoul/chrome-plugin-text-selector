@@ -1,6 +1,29 @@
-node_modules
-dist
-dist-ssr
+# Dependencies
+node_modules/
+
+# Build & extension package outputs
+dist/
+dist-ssr/
+*.zip
+*.crx
+*.pem
+
+# Generated PDF.js static assets (synced automatically by Vite)
+public/pdfjs/
+
+# Environment files
+.env
+.env.*
 *.local
+
+# Logs & caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+.vite/
+
+# OS & editor files
 .DS_Store
-public/pdfjs
+Thumbs.db
+.vscode/
+.idea/
