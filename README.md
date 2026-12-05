@@ -72,27 +72,23 @@ cd dist && zip -r ../chrome-plugin-text-selector.zip .
 
 ---
 
-## Integrating Google OAuth
+## Integrating Google OAuth (Client-Side)
 
-The extension uses `chrome.identity.launchWebAuthFlow` with a Google **Web application** OAuth 2.0 Client ID (no client secret required on the client).
+The extension handles Google OAuth directly on the client via `chrome.identity.launchWebAuthFlow` inside the background service worker ([src/auth.ts](src/auth.ts) and [src/background.ts](src/background.ts)).
 
-1. Load the extension in Chrome (`chrome://extensions`) and open **Settings** (click the extension icon → **Settings**).
-2. Under **2. Google OAuth Client**, copy the **Authorized Redirect URI** shown in the read-only box:
-   ```text
-   https://<your-extension-id>.chromiumapp.org/
-   ```
-3. Go to [Google Cloud Console](https://console.cloud.google.com/) → **APIs & Services** → **Credentials**:
-   - Configure the **OAuth consent screen** (add your Google account under *Test users* if in Testing mode).
-   - Click **Create Credentials** → **OAuth client ID**.
-   - Application type: **Web application**.
-   - Under **Authorized redirect URIs**, paste the URI copied from Step 2.
-   - Click **Create** and copy the generated **Client ID** (`*.apps.googleusercontent.com`).
-4. Paste the **Client ID** into **Google OAuth Client ID** in the extension's **Settings** page and click **Save Settings**.
-5. Click **Sign in with Google** (in Settings or the toolbar popup).
+### Configuration in the Extension
+1. Open the extension's **Settings** page (click the extension icon → **Settings**).
+2. Under **2. Google OAuth Client**:
+   - Copy the **Authorized Redirect URI** (`https://<extension-id>.chromiumapp.org/`) and register it on your OAuth client.
+   - Paste your Google OAuth **Client ID** (`*.apps.googleusercontent.com`) into **Google OAuth Client ID**.
+3. Click **Save Settings**.
+4. Click **Sign in with Google** (from **Settings** or the toolbar popup).
 
-The extension requests `openid email profile` scopes, fetches your Google profile, and stores the access token locally in `chrome.storage.local` until expiry or **Sign out**.
-
-> **Note for Chrome Web Store releases:** Once published, Chrome assigns a permanent Extension ID. Add `https://<published-extension-id>.chromiumapp.org/` to your Authorized Redirect URIs in Google Cloud Console.
+### How It Works in the App
+- **Flow**: Requests `response_type=token` with `openid email profile` scopes and a random `state` token for CSRF protection.
+- **Session Storage**: After sign-in, the extension fetches your Google profile (`name`, `email`, `picture`) and stores `{ accessToken, expiresAt, user }` locally in `chrome.storage.local`.
+- **Automatic API Auth**: Every `POST` request sent via `sendSelectedText()` automatically attaches `Authorization: Bearer <accessToken>` from the active session.
+- **Sign Out**: Clicking **Sign out** clears the local session and revokes the token with Google.
 
 ---
 
