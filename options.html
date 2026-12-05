@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/icons/logo.svg" />
+    <title>Text Selector — Settings</title>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <img class="brand-logo" src="/icons/logo.svg" alt="Text Selector logo" width="38" height="38" />
+        <div>
+          <h1>Text Selector Settings</h1>
+          <p class="subtitle">Connect your API endpoint and Google account in two quick steps.</p>
+        </div>
+      </header>
+
+      <form id="settings-form" class="stack" novalidate>
+        <section class="card">
+          <div class="card-title">1. API Endpoint</div>
+          <div class="field">
+            <label for="api-url">POST API URL</label>
+            <input
+              id="api-url"
+              name="apiUrl"
+              type="url"
+              placeholder="https://api.example.com/v1/selections"
+              autocomplete="url"
+              spellcheck="false"
+            />
+            <p class="hint">Receives JSON with <code>selected_text</code>, <code>site_url</code>, <code>page_title</code>, <code>source_type</code>, and <code>selected_at</code>.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">2. Google OAuth Client</div>
+          <div class="field">
+            <label for="google-client-id">Google OAuth Client ID</label>
+            <input
+              id="google-client-id"
+              name="googleClientId"
+              type="text"
+              placeholder="1234567890-abcdefg.apps.googleusercontent.com"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="hint">Create a <strong>Web application</strong> OAuth 2.0 Client ID in Google Cloud Console.</p>
+          </div>
+
+          <div class="field">
+            <label for="redirect-uri">Authorized Redirect URI</label>
+            <div class="copy-row">
+              <input id="redirect-uri" type="text" readonly spellcheck="false" />
+              <button id="copy-redirect-btn" type="button" class="btn-secondary">Copy</button>
+            </div>
+            <p class="hint">Paste this exact URI into <strong>Authorized redirect URIs</strong> in Google Cloud Console.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head-row">
+            <div class="card-title">3. Keyboard Shortcuts</div>
+            <button id="reset-shortcuts-btn" type="button" class="link-btn">Reset defaults</button>
+          </div>
+
+          <div class="shortcut-grid">
+            <div class="field">
+              <label for="select-shortcut">Select / Toggle Popup</label>
+              <input
+                id="select-shortcut"
+                class="shortcut-input"
+                type="text"
+                readonly
+                placeholder="Click & press keys…"
+              />
+              <p class="hint">Selects word under cursor or toggles popup.</p>
+            </div>
+
+            <div class="field">
+              <label for="send-shortcut">Send Selected Text</label>
+              <input
+                id="send-shortcut"
+                class="shortcut-input"
+                type="text"
+                readonly
+                placeholder="Click & press keys…"
+              />
+              <p class="hint">Sends highlighted text immediately.</p>
+            </div>
+          </div>
+          <p class="hint">Click a field and press a modifier + key (e.g. <code>Alt+S</code>, <code>Alt+Enter</code>). Press <code>Backspace</code> to disable.</p>
+        </section>
+
+        <div class="actions">
+          <button id="save-btn" type="submit" class="btn-primary">Save Settings</button>
+          <button id="reset-btn" type="button" class="btn-secondary">Clear</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <section class="card account-card-wrap">
+        <div class="card-title">Google Account</div>
+        <div id="account-card" class="account-card">Loading…</div>
+        <p id="auth-error" class="auth-error" hidden></p>
+      </section>
+    </main>
+    <script type="module" src="/src/options.ts"></script>
+  </body>
+</html>
